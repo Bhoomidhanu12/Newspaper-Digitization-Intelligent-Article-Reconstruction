@@ -1,0 +1,496 @@
+{
+ "source": {
+  "name": "Free Press Journal, Indore e-paper",
+  "date": "24 December 2026",
+  "pages": 36
+ },
+ "ocr": {
+  "cer": 0.22,
+  "characters": 274113,
+  "errors": 603,
+  "pages": 28,
+  "blocks": 1228,
+  "perfect_blocks": 1017,
+  "per_page": [
+   {
+    "page": 2,
+    "characters": 5866,
+    "errors": 6,
+    "cer": 0.102,
+    "blocks": 30,
+    "perfect_blocks": 26
+   },
+   {
+    "page": 3,
+    "characters": 11089,
+    "errors": 2,
+    "cer": 0.018,
+    "blocks": 62,
+    "perfect_blocks": 60
+   },
+   {
+    "page": 4,
+    "characters": 7791,
+    "errors": 5,
+    "cer": 0.064,
+    "blocks": 39,
+    "perfect_blocks": 34
+   },
+   {
+    "page": 5,
+    "characters": 12272,
+    "errors": 9,
+    "cer": 0.073,
+    "blocks": 50,
+    "perfect_blocks": 42
+   },
+   {
+    "page": 6,
+    "characters": 10528,
+    "errors": 34,
+    "cer": 0.323,
+    "blocks": 48,
+    "perfect_blocks": 39
+   },
+   {
+    "page": 7,
+    "characters": 12958,
+    "errors": 16,
+    "cer": 0.123,
+    "blocks": 57,
+    "perfect_blocks": 47
+   },
+   {
+    "page": 8,
+    "characters": 16035,
+    "errors": 50,
+    "cer": 0.312,
+    "blocks": 65,
+    "perfect_blocks": 49
+   },
+   {
+    "page": 9,
+    "characters": 15632,
+    "errors": 46,
+    "cer": 0.294,
+    "blocks": 69,
+    "perfect_blocks": 56
+   },
+   {
+    "page": 10,
+    "characters": 17054,
+    "errors": 8,
+    "cer": 0.047,
+    "blocks": 70,
+    "perfect_blocks": 64
+   },
+   {
+    "page": 12,
+    "characters": 11203,
+    "errors": 10,
+    "cer": 0.089,
+    "blocks": 30,
+    "perfect_blocks": 26
+   },
+   {
+    "page": 13,
+    "characters": 12631,
+    "errors": 20,
+    "cer": 0.158,
+    "blocks": 67,
+    "perfect_blocks": 53
+   },
+   {
+    "page": 14,
+    "characters": 13071,
+    "errors": 22,
+    "cer": 0.168,
+    "blocks": 69,
+    "perfect_blocks": 60
+   },
+   {
+    "page": 16,
+    "characters": 12225,
+    "errors": 28,
+    "cer": 0.229,
+    "blocks": 70,
+    "perfect_blocks": 66
+   },
+   {
+    "page": 17,
+    "characters": 14115,
+    "errors": 21,
+    "cer": 0.149,
+    "blocks": 57,
+    "perfect_blocks": 44
+   },
+   {
+    "page": 18,
+    "characters": 13665,
+    "errors": 8,
+    "cer": 0.059,
+    "blocks": 55,
+    "perfect_blocks": 49
+   },
+   {
+    "page": 20,
+    "characters": 12796,
+    "errors": 13,
+    "cer": 0.102,
+    "blocks": 58,
+    "perfect_blocks": 47
+   },
+   {
+    "page": 23,
+    "characters": 17489,
+    "errors": 19,
+    "cer": 0.109,
+    "blocks": 50,
+    "perfect_blocks": 37
+   },
+   {
+    "page": 24,
+    "characters": 14728,
+    "errors": 47,
+    "cer": 0.319,
+    "blocks": 62,
+    "perfect_blocks": 51
+   },
+   {
+    "page": 25,
+    "characters": 9551,
+    "errors": 71,
+    "cer": 0.743,
+    "blocks": 63,
+    "perfect_blocks": 50
+   },
+   {
+    "page": 26,
+    "characters": 6042,
+    "errors": 60,
+    "cer": 0.993,
+    "blocks": 38,
+    "perfect_blocks": 27
+   },
+   {
+    "page": 29,
+    "characters": 7980,
+    "errors": 24,
+    "cer": 0.301,
+    "blocks": 32,
+    "perfect_blocks": 21
+   },
+   {
+    "page": 30,
+    "characters": 9549,
+    "errors": 75,
+    "cer": 0.785,
+    "blocks": 39,
+    "perfect_blocks": 30
+   },
+   {
+    "page": 31,
+    "characters": 1301,
+    "errors": 0,
+    "cer": 0.0,
+    "blocks": 6,
+    "perfect_blocks": 6
+   },
+   {
+    "page": 32,
+    "characters": 2362,
+    "errors": 3,
+    "cer": 0.127,
+    "blocks": 9,
+    "perfect_blocks": 6
+   },
+   {
+    "page": 33,
+    "characters": 2009,
+    "errors": 2,
+    "cer": 0.1,
+    "blocks": 10,
+    "perfect_blocks": 8
+   },
+   {
+    "page": 34,
+    "characters": 1857,
+    "errors": 1,
+    "cer": 0.054,
+    "blocks": 9,
+    "perfect_blocks": 8
+   },
+   {
+    "page": 35,
+    "characters": 1549,
+    "errors": 2,
+    "cer": 0.129,
+    "blocks": 9,
+    "perfect_blocks": 7
+   },
+   {
+    "page": 36,
+    "characters": 765,
+    "errors": 1,
+    "cer": 0.131,
+    "blocks": 5,
+    "perfect_blocks": 4
+   }
+  ],
+  "excluded": [
+   {
+    "page": 1,
+    "reason": "Full-page Hindi ad"
+   },
+   {
+    "page": 11,
+    "reason": "Stock tables"
+   },
+   {
+    "page": 15,
+    "reason": "Legal notices"
+   },
+   {
+    "page": 19,
+    "reason": "Damaged PDF text"
+   },
+   {
+    "page": 21,
+    "reason": "Damaged PDF text"
+   },
+   {
+    "page": 22,
+    "reason": "Damaged PDF text"
+   },
+   {
+    "page": 27,
+    "reason": "Puzzles"
+   },
+   {
+    "page": 28,
+    "reason": "Damaged PDF text"
+   }
+  ]
+ },
+ "grouping": {
+  "versions": [
+   {
+    "id": "v1",
+    "label": "Original rules",
+    "exact": 105,
+    "stories": 144,
+    "accuracy": 72.9,
+    "pair_precision": 99.5,
+    "pair_recall": 80.3
+   },
+   {
+    "id": "v2",
+    "label": "Version 2 (first)",
+    "exact": 128,
+    "stories": 144,
+    "accuracy": 88.9,
+    "pair_precision": 96.2,
+    "pair_recall": 94.4
+   },
+   {
+    "id": "v2.1",
+    "label": "Version 2 (updated)",
+    "exact": 132,
+    "stories": 144,
+    "accuracy": 91.7,
+    "pair_precision": 99.5,
+    "pair_recall": 96.9
+   },
+   {
+    "id": "v3",
+    "label": "Version 3",
+    "exact": 141,
+    "stories": 144,
+    "accuracy": 97.9,
+    "pair_precision": 100.0,
+    "pair_recall": 99.8
+   }
+  ],
+  "per_page": [
+   {
+    "page": 2,
+    "stories": 7,
+    "v1": 7,
+    "v2": 7,
+    "v2.1": 7,
+    "v3": 7
+   },
+   {
+    "page": 3,
+    "stories": 10,
+    "v1": 5,
+    "v2": 6,
+    "v2.1": 9,
+    "v3": 9
+   },
+   {
+    "page": 4,
+    "stories": 7,
+    "v1": 3,
+    "v2": 6,
+    "v2.1": 6,
+    "v3": 6
+   },
+   {
+    "page": 5,
+    "stories": 13,
+    "v1": 7,
+    "v2": 13,
+    "v2.1": 13,
+    "v3": 13
+   },
+   {
+    "page": 6,
+    "stories": 9,
+    "v1": 4,
+    "v2": 4,
+    "v2.1": 4,
+    "v3": 8
+   },
+   {
+    "page": 7,
+    "stories": 11,
+    "v1": 9,
+    "v2": 11,
+    "v2.1": 11,
+    "v3": 11
+   },
+   {
+    "page": 8,
+    "stories": 3,
+    "v1": 2,
+    "v2": 3,
+    "v2.1": 3,
+    "v3": 3
+   },
+   {
+    "page": 9,
+    "stories": 5,
+    "v1": 5,
+    "v2": 5,
+    "v2.1": 5,
+    "v3": 5
+   },
+   {
+    "page": 10,
+    "stories": 2,
+    "v1": 2,
+    "v2": 2,
+    "v2.1": 2,
+    "v3": 2
+   },
+   {
+    "page": 13,
+    "stories": 6,
+    "v1": 6,
+    "v2": 6,
+    "v2.1": 6,
+    "v3": 6
+   },
+   {
+    "page": 14,
+    "stories": 12,
+    "v1": 12,
+    "v2": 12,
+    "v2.1": 12,
+    "v3": 12
+   },
+   {
+    "page": 16,
+    "stories": 9,
+    "v1": 8,
+    "v2": 9,
+    "v2.1": 9,
+    "v3": 9
+   },
+   {
+    "page": 17,
+    "stories": 9,
+    "v1": 4,
+    "v2": 5,
+    "v2.1": 5,
+    "v3": 9
+   },
+   {
+    "page": 18,
+    "stories": 7,
+    "v1": 7,
+    "v2": 7,
+    "v2.1": 7,
+    "v3": 7
+   },
+   {
+    "page": 19,
+    "stories": 9,
+    "v1": 8,
+    "v2": 9,
+    "v2.1": 9,
+    "v3": 9
+   },
+   {
+    "page": 20,
+    "stories": 6,
+    "v1": 5,
+    "v2": 5,
+    "v2.1": 6,
+    "v3": 6
+   },
+   {
+    "page": 21,
+    "stories": 8,
+    "v1": 7,
+    "v2": 8,
+    "v2.1": 8,
+    "v3": 8
+   },
+   {
+    "page": 25,
+    "stories": 6,
+    "v1": 2,
+    "v2": 5,
+    "v2.1": 5,
+    "v3": 6
+   },
+   {
+    "page": 26,
+    "stories": 5,
+    "v1": 2,
+    "v2": 5,
+    "v2.1": 5,
+    "v3": 5
+   }
+  ],
+  "unseen": {
+   "pages": [
+    3,
+    6,
+    8,
+    9,
+    10,
+    13,
+    14,
+    16,
+    19,
+    21,
+    26
+   ],
+   "v1": {
+    "exact": 61,
+    "stories": 78
+   },
+   "v2": {
+    "exact": 69,
+    "stories": 78
+   }
+  }
+ },
+ "output": {
+  "articles": 439,
+  "ads_or_notices": 16
+ }
+}

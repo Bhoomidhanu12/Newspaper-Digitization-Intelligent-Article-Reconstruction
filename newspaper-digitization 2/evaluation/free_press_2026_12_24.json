@@ -1,0 +1,66 @@
+{
+ "source": "Free Press Journal, Indore e-paper, 24 December 2026 (36 pages). The PDF is not in this repository.",
+ "ocr_excluded": [
+  {
+   "page": 1,
+   "reason": "Full-page Hindi ad"
+  },
+  {
+   "page": 11,
+   "reason": "Stock tables"
+  },
+  {
+   "page": 15,
+   "reason": "Legal notices"
+  },
+  {
+   "page": 19,
+   "reason": "Damaged PDF text"
+  },
+  {
+   "page": 21,
+   "reason": "Damaged PDF text"
+  },
+  {
+   "page": 22,
+   "reason": "Damaged PDF text"
+  },
+  {
+   "page": 27,
+   "reason": "Puzzles"
+  },
+  {
+   "page": 28,
+   "reason": "Damaged PDF text"
+  }
+ ],
+ "grouping_excluded_pages": [
+  1,
+  11,
+  15,
+  22,
+  27
+ ],
+ "answer_key_errors": [
+  {
+   "page": 8,
+   "story": 1,
+   "note": "The PDF text order joins separate stories"
+  },
+  {
+   "page": 9,
+   "story": 5,
+   "note": "The PDF text order joins separate stories"
+  },
+  {
+   "page": 9,
+   "story": 1,
+   "note": "The PDF text order joins separate stories"
+  },
+  {
+   "page": 20,
+   "story": 1,
+   "note": "The PDF text order joins separate stories"
+  }
+ ]
+}

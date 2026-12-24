@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newspaper digitization: evaluation</title>
+<style>
+:root{color-scheme:light;--page:#f3f5f7;--surface:#fff;--ink:#191919;--ink2:#5c6166;--line:#dfe3e7;--s1:#257de0;--s2:#f47230;--soft:#9dc8f7}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--ink2:#a5a9ad;--line:#33373b;--s1:#338ced;--s2:#e76624;--soft:#1757ac}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;max-width:20ch;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 4px}
+p{margin:0;max-width:68ch}
+.sub{color:var(--ink2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.fact b{display:block;font-size:44px;line-height:1.1;letter-spacing:-.02em;font-weight:650;margin:2px 0 6px}
+.fact span{font-weight:600}
+.fact small,.note{font-size:14px;color:var(--ink2)}
+section.card{margin-top:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.two section.card{margin:0}
+svg{display:block;width:100%;height:auto;margin-top:16px;overflow:visible}
+svg text{fill:var(--ink2);font-size:13px}
+svg text.v{fill:var(--ink);font-weight:600}
+.grid{stroke:var(--line)}
+.hit{fill:transparent}
+.hit:hover,.hit:focus{fill:var(--ink);fill-opacity:.05;outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+details{margin-top:14px;font-size:14px}
+summary{cursor:pointer;color:var(--ink2)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 16px 5px 0;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+ol,ul{margin:12px 0 0;padding-left:22px;max-width:70ch}
+li{margin-bottom:8px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:6px;opacity:0;white-space:pre;z-index:5}
+@media (max-width:760px){.facts,.two{grid-template-columns:1fr}main{padding-top:28px}.wide{overflow-x:auto}.wide svg{min-width:680px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Newspaper digitization: evaluation</h1>
+  <p class="sub" id="intro"></p>
+  <div class="facts" id="facts"></div>
+
+  <div class="two">
+    <section class="card">
+      <h2>Stories grouped perfectly, by version</h2>
+      <p class="note">A story counts only if all of its text is in one article and nothing else is mixed in.</p>
+      <div id="versions"></div>
+    </section>
+    <section class="card">
+      <h2>Fair test on unseen pages</h2>
+      <p class="note" id="unseenNote"></p>
+      <div id="unseen"></div>
+      <p class="note" style="margin-top:16px">Version 3 was tuned on every page, so its score is likely to be lower on a new newspaper. That test is still to do.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Where the rules improved</h2>
+    <p class="note">Share of stories grouped perfectly on each scored page.</p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Original rules</span><span><i style="background:var(--s1)"></i>Version 3</span></div>
+    <div class="wide" id="pages"></div>
+    <details><summary>Show as a table</summary><div class="scroll" id="pagesTable"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>OCR errors on each page</h2>
+    <p class="note" id="ocrNote"></p>
+    <div class="wide" id="ocr"></div>
+    <details><summary>Show as a table</summary><div class="scroll" id="ocrTable"></div></details>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Find and read the blocks.</strong> PaddleOCR-VL 1.8 finds headlines, columns and photos, and reads the text.</li>
+        <li><strong>Find the headlines.</strong> Letter size decides, because the model's own labels miss some headlines.</li>
+        <li><strong>Find where stories end.</strong> Printed divider lines and reporter names mark the borders.</li>
+        <li><strong>Build the article.</strong> Columns are put in order and words cut at a column break are joined.</li>
+      </ol>
+    </section>
+    <section class="card">
+      <h2>What still fails</h2>
+      <ul>
+        <li>Some large picture ads are listed as articles.</li>
+        <li>Three stories are split at a subheading.</li>
+        <li>Pages full of legal notices, stock tables or puzzles are not handled well.</li>
+        <li>Only one newspaper has been scored. Old or scanned pages have not been tested.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>How it was measured</h2>
+    <p class="note">The answer key comes from the text stored inside the digital PDF. For OCR, blocks of 100 or more characters were compared with it, ignoring spaces and treating quote and dash styles as equal. For grouping, only stories with a reporter line were scored. Four entries were removed because the PDF text joins separate stories.</p>
+    <p class="note" id="excluded" style="margin-top:10px"></p>
+  </section>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const $=id=>document.getElementById(id), n=x=>x.toLocaleString("en-US"), pct=(a,b)=>100*a/b;
+const tip=$("tip");
+function hits(root){root.querySelectorAll("[data-tip]").forEach(el=>{
+  const show=(x,y)=>{tip.textContent=el.dataset.tip;tip.style.opacity=1;const r=tip.getBoundingClientRect();
+    tip.style.left=Math.max(8,Math.min(x+14,innerWidth-r.width-8))+"px";tip.style.top=Math.max(8,y-r.height-12)+"px"};
+  el.addEventListener("pointermove",e=>show(e.clientX,e.clientY));
+  el.addEventListener("focus",()=>{const r=el.getBoundingClientRect();show(r.left,r.top+20)});
+  for(const e of["pointerleave","blur"])el.addEventListener(e,()=>tip.style.opacity=0)})}
+const hit=(x,y,w,h,t)=>`<rect class="hit" tabindex="0" x="${x}" y="${y}" width="${w}" height="${h}" data-tip="${t}" aria-label="${t.replace(/\n/g,", ")}"/>`;
+const barH=(x,y,w,h,f)=>`<path fill="${f}" d="M${x},${y}h${w-4}a4,4 0 0 1 4,4v${h-8}a4,4 0 0 1 -4,4h${-(w-4)}z"/>`;
+function bars(el,rows,label){const W=460,L=label,R=52,row=44;let s="";
+  rows.forEach((r,i)=>{const y=i*row+11,w=(W-L-R)*r.value/100;
+    s+=`<text x="0" y="${y+16}">${r.name}</text>${barH(L,y,w,22,r.soft?"var(--soft)":"var(--s1)")}<text class="v" x="${L+w+8}" y="${y+16}">${Math.round(r.value)}%</text>`+hit(0,i*row,W,row,r.tip)});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${rows.length*row}" role="group" aria-label="Bar chart">${s}</svg>`;hits(el)}
+const table=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+function draw(m){
+  const o=m.ocr,g=m.grouping,last=g.versions.at(-1),first=g.versions[0],u=g.unseen;
+  $("intro").textContent=`A pipeline that turns newspaper pages into separate, clean articles. Tested on one ${m.source.pages}-page English e-paper: ${m.source.name}, ${m.source.date}.`;
+  $("facts").innerHTML=[
+    ["OCR character error rate",o.cer+"%",`About 1 wrong character in ${Math.round(o.characters/o.errors/10)*10}, over ${n(o.characters)} characters on ${o.pages} pages`],
+    ["Text blocks with no errors",Math.round(pct(o.perfect_blocks,o.blocks))+"%",`${n(o.perfect_blocks)} of ${n(o.blocks)} blocks matched exactly`],
+    ["Stories grouped perfectly",Math.round(last.accuracy)+"%",`${last.exact} of ${last.stories} stories, up from ${Math.round(first.accuracy)}%. The rules were tuned on these pages`]
+  ].map(f=>`<div class="card fact"><span>${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join("");
+  bars($("versions"),g.versions.map((v,i)=>({name:v.label,value:v.accuracy,soft:i<g.versions.length-1,tip:`${v.label}\n${v.exact} of ${v.stories} stories (${v.accuracy}%)`})),140);
+  $("unseenNote").textContent=`Version 2 was written using 8 other pages, then run once on these ${u.pages.length} pages (${u.v2.stories} stories).`;
+  bars($("unseen"),[["Original rules",u.v1],["Version 2 (first)",u.v2]].map(([a,b],i)=>({name:a,value:pct(b.exact,b.stories),soft:!i,tip:`${a}\n${b.exact} of ${b.stories} stories`})),140);
+
+  // Before and after for each page
+  {const W=1000,H=260,L=44,B=34,T=12,ps=g.per_page,step=(W-L)/ps.length,y=v=>T+(H-T-B)*(1-v/100);let s="";
+   for(const v of[0,25,50,75,100])s+=`<line class="grid" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
+   ps.forEach((p,i)=>{const x=L+step*(i+.5),a=pct(p.v1,p.stories),b=pct(p[last.id],p.stories);
+    s+=`<line x1="${x}" x2="${x}" y1="${y(a)}" y2="${y(b)}" stroke="var(--ink2)" stroke-width="2" opacity=".45"/>`+
+       (a===b?"":`<circle cx="${x}" cy="${y(a)}" r="5.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>`)+
+       `<circle cx="${x}" cy="${y(b)}" r="6" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="${x}" y="${H-10}" text-anchor="middle">${p.page}</text>`+
+       hit(x-step/2,0,step,H,`Page ${p.page}: ${p.stories} stories\nOriginal rules: ${p.v1} correct\nVersion 3: ${p[last.id]} correct`)});
+   $("pages").innerHTML=`<svg viewBox="0 0 ${W} ${H+14}" role="group" aria-label="Accuracy on each page before and after">${s}<text x="${(W+L)/2}" y="${H+10}" text-anchor="middle">Page. One dot means no change.</text></svg>`;hits($("pages"));
+   $("pagesTable").innerHTML=table(["Page","Stories",...g.versions.map(v=>v.label)],ps.map(p=>[p.page,p.stories,...g.versions.map(v=>p[v.id])]))}
+
+  // OCR error rate for each page
+  {const W=1000,H=240,L=52,B=34,T=12,ps=o.per_page,step=(W-L)/ps.length,max=1,y=v=>T+(H-T-B)*(1-v/max),w=Math.min(20,step*.6),top=ps.reduce((a,b)=>b.cer>a.cer?b:a);let s="";
+   for(const v of[0,.25,.5,.75,1])s+=`<line class="grid" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
+   ps.forEach((p,i)=>{const x=L+step*(i+.5),h=y(0)-y(p.cer),r=Math.min(4,h);
+    if(h>0)s+=`<path fill="var(--s1)" d="M${x-w/2},${y(0)}v${-(h-r)}a${r},${r} 0 0 1 ${r},${-r}h${w-2*r}a${r},${r} 0 0 1 ${r},${r}v${h-r}z"/>`;
+    s+=`<text x="${x}" y="${H-10}" text-anchor="middle">${p.page}</text>`+(p===top?`<text class="v" x="${x+14}" y="${y(p.cer)+2}">${p.cer.toFixed(2)}%</text>`:"")+
+       hit(x-step/2,0,step,H,`Page ${p.page}: ${p.cer.toFixed(2)}%\n${p.errors} errors in ${n(p.characters)} characters`)});
+   $("ocr").innerHTML=`<svg viewBox="0 0 ${W} ${H+14}" role="group" aria-label="Character error rate on each page">${s}<text x="${(W+L)/2}" y="${H+10}" text-anchor="middle">Page</text></svg>`;hits($("ocr"));
+   $("ocrNote").textContent=`Character error rate. Every scored page is below 1%, and the worst is page ${top.page}.`;
+   $("ocrTable").innerHTML=table(["Page","Characters","Errors","Error rate","Blocks","Perfect blocks"],ps.map(p=>[p.page,n(p.characters),p.errors,p.cer.toFixed(2)+"%",p.blocks,p.perfect_blocks]))}
+
+  const why={};o.excluded.forEach(e=>(why[e.reason]??=[]).push(e.page));
+  $("excluded").textContent="Left out of the OCR score: "+Object.entries(why).map(([r,p])=>`${r.toLowerCase().replace("hindi","Hindi").replace("pdf","PDF")} (page${p.length>1?"s":""} ${p.join(", ")})`).join("; ")+".";
+}
+fetch("metrics.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(draw).catch(()=>{$("intro").textContent="The results could not be loaded. Start the API with \u201cuvicorn app.main:app\u201d and open http://127.0.0.1:8000."});
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Only for the OCR step, on a machine with an NVIDIA GPU. Install the GPU build of PaddlePaddle first:
+#   pip install paddlepaddle-gpu==3.2.1 -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
+-r requirements.txt
+paddleocr[doc-parser]>=3.8.0,<3.9.0
