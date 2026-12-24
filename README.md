@@ -1,5 +1,5 @@
 ### Newspaper Digitization & Intelligent Article Reconstruction
-<img src="docs/dashboard.png" alt="Evaluation dashboard" width="700">
+
 
 Developed an AI-powered newspaper digitization pipeline using **PaddleOCR-VL 1.8** to extract text and document structure from newspaper PDFs. Implemented newspaper-specific processing for headline detection, column reading-order reconstruction, article boundary identification, and automatic story grouping to transform newspaper pages into clean, individually structured articles.
 
